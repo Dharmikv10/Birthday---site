@@ -1,0 +1,188 @@
+.gallery__grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  justify-items: center;
+}
+.gallery__cell {
+  width: 100%;
+  max-width: 300px;
+}
+@media (min-width: 760px) {
+  .gallery__cell:nth-child(3n + 2) {
+    margin-top: 2.6rem;
+  }
+  .gallery__cell:nth-child(3n) {
+    margin-top: 0.8rem;
+  }
+}
+
+/* ----- Polaroid -------------------------------------------------------- */
+.polaroid {
+  position: relative;
+  width: 100%;
+  padding: 12px 12px 0;
+  background: #fffdf8 var(--paper-grain);
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(74, 52, 39, 0.25), 0 14px 26px -10px rgba(74, 52, 39, 0.4);
+  transition: box-shadow 0.4s;
+}
+.polaroid:hover {
+  box-shadow: 0 2px 4px rgba(74, 52, 39, 0.25), 0 26px 40px -14px rgba(74, 52, 39, 0.5);
+}
+
+.tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 86px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(227, 207, 159, 0.65);
+  border-left: 1px dashed rgba(255, 255, 255, 0.5);
+  border-right: 1px dashed rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 2px rgba(74, 52, 39, 0.15);
+  z-index: 2;
+}
+.polaroid:nth-child(even) .tape {
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.polaroid__frame {
+  aspect-ratio: 1 / 1.04;
+  overflow: hidden;
+  background: #efe4d0;
+  box-shadow: inset 0 0 0 1px rgba(74, 52, 39, 0.1);
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.12) saturate(0.95) contrast(1.02);
+}
+.photo--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--brown-soft);
+  background: repeating-linear-gradient(135deg, #f1e6d1 0 12px, #ece0c8 12px 24px);
+  filter: none;
+}
+.photo__ph-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+.photo__ph-path {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+  word-break: break-all;
+}
+
+.polaroid__caption {
+  min-height: 74px;
+  padding: 0.55rem 0.4rem 0.8rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+}
+.polaroid__caption .hand {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.polaroid__date {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+/* ----- Lightbox -------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(54, 36, 28, 0.78);
+  backdrop-filter: blur(3px);
+}
+.polaroid--big {
+  max-width: min(92vw, 500px);
+  max-height: 92vh;
+  overflow-y: auto;
+  cursor: default;
+  padding: 16px 16px 0;
+  margin: auto;
+}
+.polaroid--big .tape {
+  top: -12px;
+}
+.polaroid--big .polaroid__caption .hand {
+  font-size: 1.9rem;
+}
+.polaroid__note {
+  padding: 0 0.8rem 1.4rem;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--brown-soft);
+  white-space: pre-line;
+}
+
+.lightbox__btn {
+  position: fixed;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fbf1e0;
+  background: rgba(251, 241, 224, 0.12);
+  border: 1px solid rgba(251, 241, 224, 0.3);
+  transition: background 0.3s;
+}
+.lightbox__btn:hover {
+  background: rgba(251, 241, 224, 0.25);
+}
+.lightbox__close {
+  top: 1rem;
+  right: 1rem;
+}
+.lightbox__prev,
+.lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox__prev {
+  left: 0.8rem;
+}
+.lightbox__next {
+  right: 0.8rem;
+}
+@media (max-width: 560px) {
+  .lightbox__prev,
+  .lightbox__next {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+}

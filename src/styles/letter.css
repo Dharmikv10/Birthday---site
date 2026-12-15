@@ -1,0 +1,103 @@
+.letter-section {
+  padding-top: clamp(4rem, 9vw, 7rem);
+  padding-bottom: clamp(5rem, 10vw, 8rem);
+}
+
+.letter-stage {
+  max-width: 760px;
+  margin: 0 auto;
+  perspective: 1600px;
+}
+
+/* drop-shadow on the wrapper so the shadow follows the torn/irregular edge */
+.letter-shadow {
+  filter: drop-shadow(0 2px 3px rgba(74, 52, 39, 0.25)) drop-shadow(0 28px 34px rgba(74, 52, 39, 0.22));
+}
+
+.letter-paper {
+  --lh: clamp(2.05rem, 1.5rem + 1.6vw, 2.55rem);
+  position: relative;
+  transform-origin: top center;
+  padding: calc(var(--lh) * 2) clamp(1.5rem, 7vw, 4.6rem) calc(var(--lh) * 2.2);
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 1.85rem);
+  line-height: var(--lh);
+  color: #35241a;
+  background-color: #fcf5e4;
+  background-image: var(--paper-grain), var(--paper-mottle),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--lh) - 1px),
+      rgba(143, 110, 80, 0.17) calc(var(--lh) - 1px),
+      rgba(143, 110, 80, 0.17) var(--lh)
+    ),
+    linear-gradient(100deg, rgba(234, 217, 187, 0.5), transparent 12%, transparent 88%, rgba(234, 217, 187, 0.55));
+  background-position: 0 0, 0 0, 0 calc(var(--lh) * 2 - 0.55rem), 0 0;
+  /* slightly imperfect, hand-torn edges */
+  clip-path: polygon(
+    0.4% 0.5%, 7% 0.1%, 16% 0.6%, 29% 0, 43% 0.45%, 57% 0.1%, 71% 0.55%, 85% 0.05%, 99.6% 0.4%,
+    100% 6%, 99.5% 19%, 100% 37%, 99.6% 54%, 100% 71%, 99.5% 88%, 99.8% 99.6%,
+    88% 100%, 74% 99.55%, 60% 100%, 45% 99.6%, 30% 100%, 15% 99.5%, 3% 100%,
+    0.3% 93%, 0 78%, 0.5% 60%, 0 42%, 0.4% 25%, 0 10%
+  );
+}
+
+.letter-paper > p {
+  position: relative;
+  z-index: 1;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.letter-paper__flower {
+  position: absolute;
+  z-index: 0;
+  top: 1.2rem;
+  right: clamp(0.4rem, 3vw, 2rem);
+  width: clamp(86px, 18vw, 140px);
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+.letter-paper__flower svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.letter-date {
+  color: var(--brown-soft);
+  font-size: 0.9em;
+  margin-bottom: var(--lh);
+  max-width: 60%;
+}
+.letter-greeting {
+  font-size: 1.18em;
+  font-weight: 500;
+  margin-bottom: var(--lh);
+}
+.letter-para {
+  margin-bottom: var(--lh);
+}
+.letter-closing {
+  margin-top: var(--lh);
+}
+.letter-signature {
+  display: inline-block;
+  font-size: 1.55em;
+  font-weight: 600;
+  color: var(--rose-deep);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.letter-ps {
+  margin-top: var(--lh);
+  font-size: 0.95em;
+  color: var(--brown-soft);
+}
+
+@media (max-width: 480px) {
+  .letter-date {
+    max-width: 52%;
+  }
+}

@@ -1,0 +1,137 @@
+.finale {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding-bottom: clamp(7rem, 14vw, 10rem);
+  text-align: center;
+  color: #fbeed4;
+  /* soft hand-off from the ivory pages into the dusk */
+  background: linear-gradient(
+    to bottom,
+    rgba(90, 61, 59, 0) 0,
+    rgba(90, 61, 59, 0.55) 14%,
+    #5a3d3b 30%,
+    #3a2528 66%,
+    #2b1b20 100%
+  );
+}
+
+.finale__glow {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(120vw, 900px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(242, 207, 141, 0.38) 0%, rgba(201, 139, 148, 0.18) 38%, transparent 68%);
+  animation: glowBreath 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glowBreath {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.finale__stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.finale__stars span {
+  position: absolute;
+  border-radius: 50%;
+  background: #f6e2b0;
+  box-shadow: 0 0 8px 1px rgba(246, 226, 176, 0.7);
+}
+
+.finale > * {
+  position: relative;
+  z-index: 1;
+}
+.finale > .finale__glow,
+.finale > .finale__stars {
+  position: absolute;
+  z-index: 0;
+}
+
+.finale__body {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+.finale__para {
+  font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+  line-height: 1.6;
+  font-style: italic;
+  color: #f1dfcf;
+  white-space: pre-line;
+  margin-bottom: 1.2rem;
+}
+
+.finale__art-wrap {
+  position: relative;
+  width: min(78vw, 340px);
+  margin: 2.2rem auto 1.2rem;
+}
+.finale-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgba(242, 207, 141, 0.35));
+}
+.finale-art__sway {
+  animation: sway 6s ease-in-out infinite;
+  transform-origin: 150px 200px;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.finale__reveal {
+  min-height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.finale__final {
+  max-width: 30rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.25;
+  color: #f6e2b0;
+  text-shadow: 0 0 28px rgba(242, 207, 141, 0.5);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  pointer-events: none;
+}
+.burst__bit {
+  position: absolute;
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale__glow,
+  .finale-art__sway {
+    animation: none;
+  }
+}

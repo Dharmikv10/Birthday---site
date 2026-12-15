@@ -1,0 +1,285 @@
+.envelope-scene {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 3rem);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.envelope-scene__tag {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--brown-soft);
+  font-weight: 400;
+}
+
+/* ----- The envelope ---------------------------------------------------- */
+.envelope {
+  --env-w: min(88vw, 440px);
+  --paper: #f4e6cb;
+  --paper-dark: #e5d0a8;
+  --paper-inner: #d9c196;
+  position: relative;
+  width: var(--env-w);
+  aspect-ratio: 3 / 2;
+  perspective: 1400px;
+  margin-top: 18%; /* room for the letter to rise */
+  filter: drop-shadow(0 26px 30px rgba(90, 60, 30, 0.22)) drop-shadow(0 4px 6px rgba(90, 60, 30, 0.18));
+  animation: envFloat 7s ease-in-out infinite;
+}
+.envelope.is-opening,
+.envelope.is-leaving {
+  animation: none;
+}
+
+@keyframes envFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 3px;
+  background: var(--paper-inner) var(--paper-grain);
+}
+
+.envelope__front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 3px;
+  background: linear-gradient(165deg, #f7ebd2 0%, var(--paper) 55%, #ecd9b6 100%), var(--paper-grain);
+  background-blend-mode: normal;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope__front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-grain), var(--paper-mottle);
+  pointer-events: none;
+}
+
+.envelope__folds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.envelope__folds path {
+  fill: none;
+  stroke: rgba(122, 96, 80, 0.28);
+  stroke-width: 1;
+}
+
+.envelope__address {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+.envelope__for {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.8rem, 2.6vw, 1rem);
+  color: var(--brown-soft);
+}
+.envelope__name {
+  font-size: clamp(1.9rem, 7.4vw, 2.9rem);
+  line-height: 1.05;
+  color: var(--ink);
+  transform: rotate(-2deg);
+  max-width: 82%;
+  overflow-wrap: anywhere;
+}
+.envelope__rule {
+  width: 46%;
+  height: 1px;
+  margin-top: 0.3rem;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.envelope__stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  width: 11%;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(156, 74, 87, 0.5);
+  background: rgba(244, 217, 214, 0.5);
+  transform: rotate(5deg);
+}
+
+/* Flap: wrapper rotates, inner is clipped to a triangle */
+.envelope__flap-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  z-index: 5;
+  transform-origin: top center;
+  filter: drop-shadow(0 6px 5px rgba(90, 60, 30, 0.2));
+  transition: transform 0.95s var(--ease), z-index 0s 0.45s;
+}
+.envelope__flap {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(170deg, #f8edd5 0%, var(--paper-dark) 100%);
+  transition: background-color 0s 0.45s;
+  position: relative;
+}
+.envelope__flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-grain), var(--paper-mottle);
+}
+
+.envelope.is-opening .envelope__flap-wrap,
+.envelope.is-leaving .envelope__flap-wrap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+.envelope.is-opening .envelope__flap,
+.envelope.is-leaving .envelope__flap {
+  background: linear-gradient(10deg, var(--paper-inner), #cdb487);
+}
+
+/* Wax seal */
+.envelope__seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 55%;
+  width: clamp(48px, 15%, 66px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #c4636f 0%, #a24957 55%, #7e3340 100%);
+  box-shadow: 0 5px 10px rgba(80, 25, 35, 0.45), inset 0 -3px 6px rgba(60, 15, 25, 0.35),
+    inset 0 2px 3px rgba(255, 200, 200, 0.4);
+  transition: opacity 0.5s, transform 0.6s var(--ease);
+  animation: sealBeat 2.6s ease-in-out infinite;
+}
+.envelope__seal::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 220, 220, 0.4);
+}
+.envelope__seal-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 164, 92, 0.7);
+  animation: sealRing 2.6s ease-out infinite;
+}
+.envelope.is-opening .envelope__seal,
+.envelope.is-leaving .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5) rotate(25deg);
+  animation: none;
+  pointer-events: none;
+}
+
+@keyframes sealBeat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+@keyframes sealRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* The letter inside */
+.envelope__letter {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  right: 6%;
+  top: 7%;
+  bottom: 5%;
+  padding: 9% 9% 0;
+  border-radius: 2px;
+  background: #fffaf0 var(--paper-grain);
+  box-shadow: 0 -2px 8px rgba(90, 60, 30, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10%;
+  transition: transform 1.25s var(--ease) 0.75s;
+}
+.envelope__letter-heart {
+  align-self: center;
+}
+.envelope__letter-line {
+  height: 1px;
+  background: rgba(122, 96, 80, 0.3);
+}
+.envelope__letter-line.short {
+  width: 55%;
+}
+.envelope.is-opening .envelope__letter,
+.envelope.is-leaving .envelope__letter {
+  transform: translateY(-64%);
+}
+.envelope.is-leaving .envelope__letter {
+  transition: transform 1s var(--ease);
+  transform: translateY(-80%) scale(1.04);
+}
+
+@media (max-width: 520px) {
+  .envelope {
+    margin-top: 22%;
+  }
+  .envelope__address {
+    bottom: 8%;
+  }
+  .envelope__name {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope,
+  .envelope__seal,
+  .envelope__seal-ring {
+    animation: none !important;
+  }
+}

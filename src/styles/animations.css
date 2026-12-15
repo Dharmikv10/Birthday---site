@@ -1,0 +1,109 @@
+/* Floating petals + glowing particles (fixed behind everything) */
+.decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decor__petal {
+  position: absolute;
+  top: -8%;
+  border-radius: 85% 0 85% 0 / 100% 0 100% 0;
+  box-shadow: inset -2px -2px 5px rgba(156, 74, 87, 0.12);
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.decor__glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 205, 140, 0.95) 0%, rgba(236, 205, 140, 0) 70%);
+  opacity: 0;
+  animation-name: glowPulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift) * 0.5 + 24px), 55vh, 0) rotate(calc(var(--spin) * 0.5)) rotateY(160deg);
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)) rotateY(320deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-18px) scale(1.4);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin 90s linear infinite;
+}
+.spin-slow.reverse {
+  animation-direction: reverse;
+  animation-duration: 120s;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor__petal,
+  .decor__glow,
+  .twinkle,
+  .spin-slow,
+  .bob {
+    animation: none !important;
+  }
+  .decor__glow {
+    opacity: 0.4;
+  }
+}
